@@ -18,6 +18,16 @@ let
       '';
     });
 
+    httpcore2 = previous.httpcore2.overridePythonAttrs (oldAttrs: {
+      # Use the upstream mock clock for the Trio cancellation tests on Darwin.
+      patches = (oldAttrs.patches or [ ]) ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin (
+        pkgs.fetchpatch {
+          url = "https://github.com/pydantic/httpx2/commit/fc32b34daa5e070917979ae36b8dd91913897379.patch";
+          hash = "sha256-iz7rKKPVqKBdfNvcXRJsIZTTUVaBoD3qaFhD4JVoTyg=";
+        }
+      );
+    });
+
     urllib3 = previous.urllib3.overridePythonAttrs (_oldAttrs: rec {
       version = "2.8.0";
       src = pkgs.fetchPypi {
@@ -137,67 +147,12 @@ let
     };
   };
 
-  pyobjc = rec {
-    version = "12.2.2";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "ronaldoussoren";
-      repo = "pyobjc";
-      tag = "v${version}";
-      hash = "sha256-jtThPYaKWtIUzcaWxg34QxZc2ejCnSulwsjEUiTfb2Y=";
-    };
-  };
-
-  pyobjcFrameworkPostPatch = ''
-    substituteInPlace pyobjc_setup.py \
-      --replace-warn "-buildversion" "-buildVersion" \
-      --replace-warn "-productversion" "-productVersion" \
-      --replace-fail "/usr/bin/sw_vers" "sw_vers" \
-      --replace-fail "/usr/bin/xcrun" "xcrun"
-  '';
-
-  pyobjc-core = pythonPackages.pyobjc-core.overridePythonAttrs (_oldAttrs: {
-    inherit (pyobjc) version src;
-
-    sourceRoot = "${pyobjc.src.name}/pyobjc-core";
-  });
-
-  overridePyobjcFramework =
-    frameworkName: package: dependencies:
-    package.overridePythonAttrs (_oldAttrs: {
-      inherit (pyobjc) version src;
-
-      sourceRoot = "${pyobjc.src.name}/pyobjc-framework-${frameworkName}";
-
-      postPatch = pyobjcFrameworkPostPatch;
-
-      inherit dependencies;
-    });
-
-  pyobjc-framework-Cocoa = overridePyobjcFramework "Cocoa" pythonPackages.pyobjc-framework-Cocoa [
-    pyobjc-core
-  ];
-
-  pyobjc-framework-Quartz = overridePyobjcFramework "Quartz" pythonPackages.pyobjc-framework-Quartz [
-    pyobjc-core
-    pyobjc-framework-Cocoa
-  ];
-
-  pyobjc-framework-Security = overridePyobjcFramework "Security" pythonPackages.pyobjc-framework-Security [
-    pyobjc-core
-    pyobjc-framework-Cocoa
-  ];
-
-  pyobjc-framework-WebKit = overridePyobjcFramework "WebKit" pythonPackages.pyobjc-framework-WebKit [
-    pyobjc-core
-    pyobjc-framework-Cocoa
-  ];
-
+  # pywebview 6.2 requires this wrapper, which Nixpkgs does not package.
   pyobjc-framework-UniformTypeIdentifiers = pythonPackages.buildPythonPackage rec {
     pname = "pyobjc-framework-UniformTypeIdentifiers";
     pyproject = true;
 
-    inherit (pyobjc) version src;
+    inherit (pythonPackages.pyobjc-core) version src;
 
     sourceRoot = "${src.name}/pyobjc-framework-UniformTypeIdentifiers";
 
@@ -213,9 +168,13 @@ let
       pkgs.darwin.DarwinTools
     ];
 
-    postPatch = pyobjcFrameworkPostPatch;
+    postPatch = ''
+      substituteInPlace pyobjc_setup.py \
+        --replace-fail "/usr/bin/sw_vers" "sw_vers" \
+        --replace-fail "/usr/bin/xcrun" "xcrun"
+    '';
 
-    dependencies = [
+    dependencies = with pythonPackages; [
       pyobjc-core
       pyobjc-framework-Cocoa
     ];
@@ -238,19 +197,7 @@ let
     };
   };
 
-  pyobjcPackageNames = [
-    "pyobjc-core"
-    "pyobjc-framework-Cocoa"
-    "pyobjc-framework-Quartz"
-    "pyobjc-framework-Security"
-    "pyobjc-framework-UniformTypeIdentifiers"
-    "pyobjc-framework-WebKit"
-  ];
-
-  isPyobjcPackage = dependency:
-    lib.elem (dependency.pname or null) pyobjcPackageNames;
-
-  pywebviewDarwinPyobjcDependencies = [
+  pywebviewDarwinPyobjcDependencies = with pythonPackages; [
     pyobjc-core
     pyobjc-framework-Cocoa
     pyobjc-framework-Quartz
@@ -259,8 +206,7 @@ let
     pyobjc-framework-WebKit
   ];
 
-  # Nixpkgs marks its Darwin package broken. Define the upstream release and
-  # its Darwin PyObjC 12.2.2 dependencies explicitly; use Qt only on Linux.
+  # Serena pins pywebview 6.2, and Nixpkgs marks its 6.1 package broken on Darwin.
   pywebview = pythonPackages.buildPythonPackage rec {
     pname = "pywebview";
     version = "6.2";
@@ -289,14 +235,6 @@ let
       license = lib.licenses.bsd3;
     };
   };
-
-  pystray = pythonPackages.pystray.overridePythonAttrs (oldAttrs: {
-    propagatedBuildInputs =
-      lib.filter (dependency: !isPyobjcPackage dependency) oldAttrs.propagatedBuildInputs
-      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-        pyobjc-framework-Quartz
-      ];
-  });
 
   chromeDevtoolsMcp = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "chrome-devtools-mcp";

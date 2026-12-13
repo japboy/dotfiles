@@ -7,7 +7,7 @@
       flake = false;
     };
 
-    nixpkgs-essentials.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs-essentials.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-recent-version-packages.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
 
@@ -113,14 +113,14 @@
             ngrok
             openssl
             pango
-            pcre
+            pcre2
             pkg-config
             re2c
             readline
             ripgrep
             scons
             selenium-server-standalone
-            silver-searcher
+            silver-searcher-ng
             universal-ctags
             unzip
             wget
