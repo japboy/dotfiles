@@ -282,11 +282,11 @@ function install_app_cleaner () {
 }
 
 function install_docker_desktop () {
-    local version='4.99.0'
+    local version='4.102.0'
     local minimum_macos_version='14.0'
-    local build='245822'
+    local build='247973'
     local url="https://desktop.docker.com/mac/main/arm64/${build}/Docker.dmg"
-    local sha256='0ede7f9917b55c396a17b03c069cadf457a7d21904bc264c6d398fe132da7fb9'
+    local sha256='c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567'
     local disk_image_path='./Docker.dmg'
 
     if is_older_os "${minimum_macos_version}"
@@ -313,10 +313,10 @@ function install_docker_desktop () {
 }
 
 function install_iterm2 () {
-    local version='3.7.7'
+    local version='3.7.10'
     local minimum_macos_version='13.0'
     local url="https://iterm2.com/downloads/stable/iTerm2-${version//./_}.zip"
-    local sha256='549eb2b21464d7f4606165e51c36a6b1a252ac9a79958228a240152412759da2'
+    local sha256='c8ae3e6712316bc23f94504bcbef99ee05c77b67badc695a4a5870d9539bbe08'
     local archive_path="./iTerm2-${version//./_}.zip"
 
     if is_older_os "${minimum_macos_version}"
@@ -356,10 +356,10 @@ function install_monitor_control () {
 }
 
 function install_xquartz () {
-    local version='2.8.6'
+    local version='2.8.7'
     local minimum_macos_version='10.13'
     local url="https://github.com/XQuartz/XQuartz/releases/download/XQuartz-${version}/XQuartz-${version}.pkg"
-    local sha256='9ac35a505095bfbd3009c3b4772f0c6421e2f79c4210ab908459270d1c447909'
+    local sha256='025cde5c3541950b7f12ba9cf04861892d500b3b3072a622302bc20764e2fce6'
     local package_path="./XQuartz-${version}.pkg"
 
     if is_older_os "${minimum_macos_version}"
