@@ -29,11 +29,11 @@ let
     });
 
     urllib3 = previous.urllib3.overridePythonAttrs (_oldAttrs: rec {
-      version = "2.8.0";
+      version = "2.8.1";
       src = pkgs.fetchPypi {
         pname = "urllib3";
         inherit version;
-        hash = "sha256-Y78urUyHlCbr8i7yp4HutKo7SueYoENVBvhof9W7m2M=";
+        hash = "sha256-59MwBTDWLNynNYeBYZ4tnsFpCY6UjsCixb70W2Uva5U=";
       };
     });
   });
@@ -238,11 +238,11 @@ let
 
   chromeDevtoolsMcp = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "chrome-devtools-mcp";
-    version = "1.11.0";
+    version = "1.17.0";
 
     src = pkgs.fetchurl {
       url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${version}.tgz";
-      hash = "sha512-CytJ/5tnzrS+J/74be2P5aCOsS/mmGRHys/Si+IYC4ucrbnWAmES/dYdxGJjeUCECRcoFUilZAysdjlwqUjXIA==";
+      hash = "sha512-ak40ip3Q5hp9U45Dta4nKM1rmG1PhKO66JoQvR1jCdfqK8m/HWPxEhXC9LZT4VVenAUkNjkfnYCjrisX53rHPg==";
     };
 
     sourceRoot = "package";
@@ -259,9 +259,9 @@ let
       cp -R . "$package_dir"
 
       makeWrapper ${lib.getExe pkgs.nodejs_22} "$out/bin/chrome-devtools-mcp" \
-        --add-flags "$package_dir/build/src/bin/chrome-devtools-mcp.js"
+        --add-flags "$package_dir/out/Default/gen/src/bin/chrome-devtools-mcp.js"
       makeWrapper ${lib.getExe pkgs.nodejs_22} "$out/bin/chrome-devtools" \
-        --add-flags "$package_dir/build/src/bin/chrome-devtools.js"
+        --add-flags "$package_dir/out/Default/gen/src/bin/chrome-devtools.js"
 
       runHook postInstall
     '';
@@ -269,7 +269,7 @@ let
     meta = with lib; {
       description = "MCP server for Chrome DevTools";
       homepage = "https://github.com/ChromeDevTools/chrome-devtools-mcp";
-      license = licenses.asl20;
+      license = licenses.bsd3;
       mainProgram = "chrome-devtools-mcp";
       platforms = platforms.all;
     };
