@@ -289,6 +289,8 @@ let
     # Upstream 2.x defaults to uvx for these servers. Use the Nix dependencies
     # already provided by this package, while preserving explicit user settings.
     postPatch = ''
+      substituteInPlace pyproject.toml \
+        --replace-fail 'urllib3==2.8.0' 'urllib3==${pythonPackages.urllib3.version}'
       substituteInPlace src/solidlsp/language_servers/pyright_server.py \
         --replace-fail '            self._custom_settings,' \
           '            SolidLSPSettings.CustomLSSettings({
