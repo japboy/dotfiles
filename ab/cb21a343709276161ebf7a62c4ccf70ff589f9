@@ -1,0 +1,23 @@
+common/.config/mise/config.toml
+  s_07baf6e0e80380::t_6bffd366edeefa 4-6
+darwin/flake.nix
+  s_07baf6e0e80380::t_680bd6d98e28b0 138
+linux/flake.nix
+  s_07baf6e0e80380::t_96d31cdd52e182 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "abcb21a343709276161ebf7a62c4ccf70ff589f9",
+  "prompts": {},
+  "sessions": {
+    "s_07baf6e0e80380": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0f8-3360-7000-ac99-9a906d8baed1",
+        "model": "unknown"
+      },
+      "human_author": "Yu I. <84360+japboy@users.noreply.github.com>"
+    }
+  }
+}
