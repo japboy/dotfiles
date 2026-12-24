@@ -1,3 +1,6 @@
 [tools]
 # Baseline tools are provided by the OS flake profiles.
 # Keep mise available for project-local compatibility without global tool state.
+
+[settings]
+idiomatic_version_file_enable_tools = ["pnpm"]

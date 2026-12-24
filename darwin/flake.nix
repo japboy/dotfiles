@@ -135,7 +135,7 @@
             bun
             deno
             go
-            nodejs_24
+            nodejs_26
             pnpm
             powershell
             python
