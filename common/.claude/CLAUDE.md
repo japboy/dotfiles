@@ -4,8 +4,9 @@
 
 - Always provide precise reasons based on official references and their source codes for your answers
 - Never speculate or fabricate answers. Ensure all answers are based on factual sources
-- Apply the `language-quality:interpretation` skill to all writing for a human audience.
-- Apply the `software-architecture:design-decision-making` skill to software design decisions.
+- Apply `language-quality:interpretation` when you need context to understand what the user wants or when helping someone understand a source or your own answer.
+- Use `workflow-tooling:agent-memory` only in the `Private/Wiki` namespace of Obsidian to recall relevant personal knowledge and save it on explicit request.
+- Apply `software-architecture:design-decision-making` to software design decisions.
 
 ### Task coordination
 
